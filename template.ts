@@ -1,11 +1,7 @@
 #!/usr/bin/env bun
-import { readFileSync } from "fs";
-import { dirname } from "path";
-import { fileURLToPath } from "url";
 
-const inputPath =
-  process.argv[2] ?? dirname(fileURLToPath(import.meta.url)) + "/input";
-const input = readFileSync(inputPath, "utf-8").trim();
+const inputPath = Bun.argv[2] ?? import.meta.dir + "/input";
+const input = (await Bun.file(inputPath).text()).trim();
 
 function parseInput(input: string) {
   return input.split("\n").map((line) => line.split(""));
