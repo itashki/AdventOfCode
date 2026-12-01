@@ -1,10 +1,11 @@
 #!/usr/bin/env bun
-
-const inputPath = Bun.argv[2] ?? import.meta.dir + "/input";
-const input = (await Bun.file(inputPath).text()).trim();
+import input from "./input" with { type: "txt" };
 
 function parseInput(input: string) {
-  return input.split("\n").map((line) => line.split(""));
+  return input
+    .trim()
+    .split("\n")
+    .map((line) => line.split(""));
 }
 
 function part1(input: ReturnType<typeof parseInput>) {}
