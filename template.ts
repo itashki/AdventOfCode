@@ -3,11 +3,9 @@ import { readFileSync } from "fs";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 
-const input = readFileSync(
-  dirname(fileURLToPath(import.meta.url)) + "/input",
-  "utf-8",
-).trim();
-// const test = readFileSync("./test", "utf-8").trim();
+const inputPath =
+  process.argv[2] ?? dirname(fileURLToPath(import.meta.url)) + "/input";
+const input = readFileSync(inputPath, "utf-8").trim();
 
 function parseInput(input: string) {
   return input.split("\n").map((line) => line.split(""));
