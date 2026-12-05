@@ -1,66 +1,35 @@
 #!/usr/bin/env bun
 import input from "./input" with { type: "txt" };
 
-function APPEND(d: number) {
-  return (n: number) => {
-    if (n === 0) return d;
-    return Number(n.toString() + d);
-  };
-}
-
-function MULTIPLY(d: number) {
-  return (n: number) => n * d;
-}
-
-function DIVIDE(d: number) {
-  return (n: number) => Math.floor(n / d);
-}
-
-function REPLACE(a: number, b: number) {
-  return (n: number) =>
-    Number(n.toString().replaceAll(a.toString(), b.toString()));
-}
-
-function OCT(n: number) {
-  return Number(n.toString(8));
-}
-
-function BKSP(n: number) {
-  return Number(n.toString().slice(0, -1));
-}
-
 function parseInput(input: string) {
   return input
     .trim()
     .split(" ")
     .map((s) => {
-      if (/\[\d\]/.test(s)) {
-        const matched = s.match(/\[(\d)\]/)
-        if (!matched) throw("че за хуйня")
-        return APPEND(Number(matched[1]));
+      const appendMatched = s.match(/\[(\d)\]/);
+      if (appendMatched) {
+        return (n: number) =>
+          n === 0
+            ? Number(appendMatched[1])
+            : Number(n.toString() + Number(appendMatched[1]));
       }
-      if (/\[\*\d\]/.test(s)) {
-        const matched = s.match(/\[\*(\d)\]/)
-        if (!matched) throw("че за хуйня")
-        return MULTIPLY(Number(matched[1]));
+      const multiplyMatched = s.match(/\[\*(\d)\]/);
+      if (multiplyMatched) {
+        return (n: number) => n * Number(multiplyMatched[1]);
       }
-      if (/\[\/\d\]/.test(s)) {
-        const matched = s.match(/\[\/(\d)\]/)
-        if (!matched) throw("че за хуйня")
-        return DIVIDE(Number(matched[1]));
+      const divideMatched = s.match(/\[\/(\d)\]/);
+      if (divideMatched) {
+        return (n: number) => Math.floor(n / Number(divideMatched[1]));
       }
-      if (/\[\d->\d\]/.test(s)) {
-        const matched = s.match(/\[(\d)->(\d)\]/)
-        if (!matched) throw("че за хуйня")
-        return REPLACE(Number(matched[1]), Number(matched[2]));
+      const replaceMatched = s.match(/\[(\d)->(\d)\]/);
+      if (replaceMatched) {
+        return (n: number) =>
+          Number(n.toString().replaceAll(replaceMatched[1], replaceMatched[2]));
       }
-      if (/\[oct\]/.test(s)) {
-        return OCT;
+      if (s === "[oct]") {
+        return (n: number) => Number(n.toString(8));
       }
-      if (/\[bksp\]/.test(s)) {
-        return BKSP;
-      }
-      throw Error("че за хуйня");
+      return (n: number) => Number(n.toString().slice(0, -1));
     });
 }
 
