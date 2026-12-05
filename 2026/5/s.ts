@@ -54,16 +54,17 @@ function part1(input: ReturnType<typeof parseInput>) {
 function part2(input: ReturnType<typeof parseInput>) {
   const achieved = new Set<number>();
   achieved.add(0);
-  const step = (n: number) => {
-    for (let i = 0; i < input.length; i++) {
-      const next = input[i](n);
-      if (next.toString().length > 4) continue;
-      if (achieved.has(next)) continue;
+  const stack = [0];
+  while (stack.length > 0) {
+    const current = stack.pop()!;
+    input.forEach((button) => {
+      const next = button(current);
+      if (next.toString().length > 4) return;
+      if (achieved.has(next)) return;
       achieved.add(next);
-      step(next);
-    }
-  };
-  step(0);
+      stack.push(next);
+    });
+  }
   return [...achieved].reduce((sum, n) => sum + n, 0);
 }
 
