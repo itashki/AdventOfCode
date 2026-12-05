@@ -6,22 +6,22 @@ function parseInput(input: string) {
     .trim()
     .split(" ")
     .map((s) => {
-      const appendMatched = s.match(/\[(\d)\]/);
+      const appendMatched = s.match(/\[(\d+)\]/);
       if (appendMatched) {
         return (n: number) =>
           n === 0
             ? Number(appendMatched[1])
             : Number(n.toString() + Number(appendMatched[1]));
       }
-      const multiplyMatched = s.match(/\[\*(\d)\]/);
+      const multiplyMatched = s.match(/\[\*(\d+)\]/);
       if (multiplyMatched) {
         return (n: number) => n * Number(multiplyMatched[1]);
       }
-      const divideMatched = s.match(/\[\/(\d)\]/);
+      const divideMatched = s.match(/\[\/(\d+)\]/);
       if (divideMatched) {
         return (n: number) => Math.floor(n / Number(divideMatched[1]));
       }
-      const replaceMatched = s.match(/\[(\d)->(\d)\]/);
+      const replaceMatched = s.match(/\[(\d+)->(\d+)\]/);
       if (replaceMatched) {
         return (n: number) =>
           Number(n.toString().replaceAll(replaceMatched[1], replaceMatched[2]));
